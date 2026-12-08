@@ -1,20 +1,37 @@
 # Cloud
 
-You need to add the following environment variables to your `.env` file:
+Set these environment variables on each Portainer stack (names only; values
+live in Portainer):
 
 ```bash
-#VM
+# Stack: nextcloud (cloud-compose.yaml)
 PUID=
 PGID=
-
-# IMMICH
-IMMICH_VERSION=
-IMMICH_DB_PASSWORD=
-IMMICH_DB_USERNAME=
-IMMICH_DB_DATABASE_NAME=
-
-# Timezone
+MYSQL_ROOT_PASSWORD=
+MYSQL_USER=
+MYSQL_PASSWORD=
+TRUSTED_DOMAINS=
+DOMAIN=
 TZ=
+
+# Stack: immich (immich-compose.yaml)
+PUID=
+PGID=
+IMMICH_VERSION=
+IMMICH_DB_DATABASE_NAME=
+IMMICH_DB_USERNAME=
+IMMICH_DB_PASSWORD=
+IMMICH_ML_IP=
+TZ=
+
+# Stack: other (other-compose.yaml)
+VAULTWARDEN_DOMAIN=
+VAULTWARDEN_ADMIN_TOKEN=
+SMTP_FROM=
+SMTP_USERNAME=
+SMTP_PASSWORD=
+PUSH_INSTALLATION_ID=
+PUSH_INSTALLATION_KEY=
 ```
 
 # Immich Machine Learning Server Setup

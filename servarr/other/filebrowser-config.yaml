@@ -1,5 +1,5 @@
 # FileBrowser Quantum (gtstef/filebrowser) config.
-# Deploy to host: /docker/filebrowser/data/config.yaml
+# Deploy to host: /docker/filebrowser-quantum/data/config.yaml
 # (mapped to /home/filebrowser/data/config.yaml in other-composer.yaml).
 # database.db is created next to this file on first run.
 server:

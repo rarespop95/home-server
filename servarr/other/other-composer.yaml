@@ -24,6 +24,9 @@ services:
       - SONARR_KEY=${SONARR_KEY}
       - RADARR_API_URL=${RADARR_API_URL}
       - RADARR_KEY=${RADARR_KEY}
+      - OVERSEERR_URL=${OVERSEERR_URL}
+      - OVERSEERR_API_KEY=${OVERSEERR_API_KEY}
+      - QBITTORRENT_IP=${QBITTORRENT_IP}
     ports:
       - 8101:8080
 
@@ -33,12 +36,14 @@ services:
     container_name: speedtest-tracker
     restart: unless-stopped
     environment:
+      - SPEEDTEST_SCHEDULE=0 12 * * *
       - PUID=${PUID}
       - PGID=${PGID}
       - TZ=${TZ}
       - APP_KEY=${SPEEDTEST_APP_KEY}
       - APP_URL=${SPEEDTEST_URL}
       - DB_CONNECTION=sqlite
+      - APP_DEBUG=true
     volumes:
       - /docker/speedtest-tracker:/config
     ports:
@@ -48,17 +53,18 @@ services:
   # config.yaml + database.db live in /home/filebrowser/data (mapped to host dir below).
   filebrowser:
     image: gtstef/filebrowser:stable@sha256:de2b4c4d18485ea202ab2cdada5bd25d8f0b8ed071712c8216a67194c31285ae
-    container_name: filebrowser
+    container_name: quantum-prod
     user: ${PUID}:${PGID}
-    environment:
-      - FILEBROWSER_CONFIG=data/config.yaml
+    ports:
+      - 8900:80
+    restart: unless-stopped
     volumes:
+      - /docker/filebrowser-quantum/data:/home/filebrowser/data
+      - /docker/filebrowser-quantum/files:/files
       - /data:/srv/data
       - /docker:/srv/docker
-      - /docker/filebrowser/data:/home/filebrowser/data
-    ports:
-      - 8095:80 #Change the port if needed
-    restart: unless-stopped
+    environment:
+      - FILEBROWSER_CONFIG=data/config.yaml
 
   immich-machine-learning:
     container_name: immich_machine_learning
@@ -84,7 +90,16 @@ services:
     volumes:
       - /docker/immich/cache:/cache
 
-networks:
-  servarr:
-    external: true
-    name: arr_services_servarrnetwork
+  changedetection:
+    image: lscr.io/linuxserver/changedetection.io:latest
+    container_name: changedetection
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Bucharest
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /docker/changedetection:/config
+    ports:
+      - 5000:5000
+    restart: unless-stopped

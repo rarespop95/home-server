@@ -60,10 +60,12 @@
       "addLabels": ["host:cloud"]
     },
     {
+      "description": "Stack 'monitor' is stopped (replaced by Beszel) and not migrated to git: leave it alone",
       "matchFileNames": ["monitoring/monitoring-compose.yaml"],
       "additionalBranchPrefix": "monitoring-",
       "commitMessageSuffix": "(monitoring)",
-      "addLabels": ["host:monitoring"]
+      "addLabels": ["host:monitoring"],
+      "enabled": false
     },
     {
       "matchFileNames": ["monitoring/beszel-compose.yaml"],
@@ -99,7 +101,7 @@
     },
     {
       "description": "Immich ships its own Postgres image; follow Immich's release notes instead",
-      "matchPackageNames": ["/immich-app/postgres/"],
+      "matchPackageNames": ["/immich-app/postgres/", "/tensorchord/pgvecto-rs/"],
       "enabled": false
     },
     {

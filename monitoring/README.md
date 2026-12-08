@@ -1,28 +1,33 @@
 # Monitoring
 
-You need to add the following environment variables to your `.env` file:
+Set these environment variables on each Portainer stack (names only; values
+live in Portainer):
 
 ```bash
-#VM
-PUID=
-PGID=
-
-# VPN
-VPN_SERVICE_PROVIDER=
-VPN_TYPE=
-FIREWALL_VPN_INPUT_PORTS=
-WIREGUARD_PRIVATE_KEY=
-WIREGUARD_PRESHARED_KEY=
-WIREGUARD_ADDRESSES=
-SERVER_COUNTRIES=
-SERVER_CITIES=
-
-# Timezone
-TZ=
-
-# Beszel (lightweight monitoring) - filled in after first hub launch
+# Stack: beszel (beszel-compose.yaml) - filled in after first hub launch
 BESZEL_TOKEN=
 BESZEL_KEY=
+
+# Stack: monitor (monitoring-compose.yaml) - stopped, replaced by Beszel
+PUID=
+PGID=
+INFLUXDB_USERNAME=
+INFLUXDB_PASSWORD=
+INFLUXDB_ORG=
+INFLUXDB_BUCKET=
+INFLUXDB_TOKEN=
+GRAFANA_ADMIN_USER=
+GRAFANA_ADMIN_PASSWORD=
+SMTP_HOST=
+SMTP_FROM=
+SMTP_SECURITY=
+SMTP_USER=
+SMTP_PASSWORD=
+ALERT_EMAIL=
+SLACK_WEBHOOK_URL=
+SLACK_CHANNEL=
+WEBHOOK_URL=
+TZ=
 ```
 
 ---

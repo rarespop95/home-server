@@ -18,15 +18,18 @@ named volumes (`<stack>_<volume>`), so a new name means new, empty volumes.
 
 | Host | Compose path in Portainer | Stack name |
 |------|---------------------------|------------|
-| servarr | `servarr/servarr-compose.yaml` | `arr_services` (other-composer.yaml joins its network `arr_services_servarrnetwork`) |
-| servarr | `servarr/other/other-composer.yaml` | current name |
-| servarr | `servarr/plex/plex-compose.yaml` | current name |
-| servarr | `servarr/jellyfin/jellyfin-compose.yaml` | current name |
-| cloud | `cloud/cloud-compose.yaml` | current name |
-| cloud | `cloud/immich-compose.yaml` | current name |
-| cloud | `cloud/other-compose.yaml` | current name |
-| monitoring | `monitoring/monitoring-compose.yaml` | current name (uses named volumes) |
-| monitoring | `monitoring/beszel-compose.yaml` | current name (uses named volume `beszel_data`) |
+| servarr | `servarr/servarr-compose.yaml` | `arr_services` (creates network `arr_services_servarrnetwork`) |
+| servarr | `servarr/other/other-composer.yaml` | `other` |
+| servarr | `servarr/plex/plex-compose.yaml` | `plex` |
+| servarr | `servarr/jellyfin/jellyfin-compose.yaml` | `jellyfin` |
+| cloud | `cloud/cloud-compose.yaml` | `nextcloud` |
+| cloud | `cloud/immich-compose.yaml` | `immich` |
+| cloud | `cloud/other-compose.yaml` | `other` |
+| monitoring | `monitoring/monitoring-compose.yaml` | `monitor`: **stopped, not migrated to git (creating a git stack would start it)**. Replaced by Beszel; Renovate is disabled for this file. Uses named volumes. |
+| monitoring | `monitoring/beszel-compose.yaml` | `beszel` (uses named volume `beszel_data`) |
+
+Two stacks are named `other` (servarr and cloud); that is fine, they live in
+different Portainer environments.
 
 `./scripts/export-portainer-stacks.sh` prints the current names.
 
