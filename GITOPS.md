@@ -31,6 +31,13 @@ named volumes (`<stack>_<volume>`), so a new name means new, empty volumes.
 Two stacks are named `other` (servarr and cloud); that is fine, they live in
 different Portainer environments.
 
+**arr_services: move two config dirs first.** Today gluetun and qbittorrent
+keep their config in Portainer's stack folder (`/data/compose/4/...`); the
+compose file now mounts `/docker/gluetun` and `/docker/qbittorrent`. Before
+creating the git stack: stop arr_services, then
+`cp -a /data/compose/4/gluetun /docker/gluetun` and
+`cp -a /data/compose/4/qbittorrent /docker/qbittorrent`, then deploy.
+
 `./scripts/export-portainer-stacks.sh` prints the current names.
 
 When you add a compose file, add a matching `matchFileNames` rule in
