@@ -1,6 +1,6 @@
 services:
   nextcloud:
-    image: nextcloud:latest
+    image: nextcloud:35.0.3
     container_name: nextcloud
     restart: unless-stopped
     ports:
@@ -25,7 +25,7 @@ services:
       - OVERWRITECLIURL=https://${DOMAIN}
 
   nextcloud-db:
-    image: mariadb:latest
+    image: mariadb:13.1.2
     container_name: nextcloud-db
     restart: unless-stopped
     environment:
@@ -40,12 +40,12 @@ services:
       - /docker/nextcloud/db:/var/lib/mysql
 
   nextcloud-redis:
-    image: redis:alpine
+    image: redis:8.12.1-alpine
     container_name: nextcloud-redis
     restart: unless-stopped
 
   nextcloud-cron:
-    image: nextcloud:latest
+    image: nextcloud:35.0.3
     container_name: nextcloud-cron
     restart: unless-stopped
     entrypoint: /cron.sh
