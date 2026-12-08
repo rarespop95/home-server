@@ -6,7 +6,7 @@ networks:
 
 services:
   gluetun:
-    image: qmcgaw/gluetun
+    image: qmcgaw/gluetun:latest@sha256:4af0c804003481e100180e1f8d4d5e9c48163fedc0f88d061881b615aef9d183
     container_name: gluetun
     init: true
     cap_add:
@@ -23,7 +23,7 @@ services:
       - 8001:8000 # gluetun HTTP control server (host port 8001 -> container port 8000)
       - 8765:80 # speedtest-tracker-vpn
     volumes:
-      - ./gluetun:/gluetun
+      - /data/compose/4/gluetun:/gluetun # Portainer stack-4 dir on the host; proposed move: /docker/gluetun
     environment:
       - VPN_SERVICE_PROVIDER=${VPN_SERVICE_PROVIDER}
       - VPN_TYPE=${VPN_TYPE}
@@ -47,7 +47,7 @@ services:
   # This is a new addition since creating the tutorial video on this stack.
   # See the 'qBittorrent Stalls with VPN Timeout' section for more information.
   qbittorrent:
-    image: lscr.io/linuxserver/qbittorrent:latest
+    image: lscr.io/linuxserver/qbittorrent:5.3.0_v2.1.2-ls485
     container_name: qbittorrent
     restart: unless-stopped
     labels:
@@ -59,7 +59,7 @@ services:
       - WEBUI_PORT=8080 # must match "qbittorrent web interface" port number in gluetun's service above
       - TORRENTING_PORT=${FIREWALL_VPN_INPUT_PORTS} # airvpn forwarded port, pulled from .env
     volumes:
-      - ./qbittorrent:/config
+      - /data/compose/4/qbittorrent:/config # Portainer stack-4 dir on the host; proposed move: /docker/qbittorrent
       - /data:/data
     depends_on:
       - gluetun
@@ -74,7 +74,7 @@ services:
   # Healthcheck was added to work with deunhealth to restart container
   # on unhealthy status. labels allows deunhealth to monitor.
   deunhealth:
-    image: qmcgaw/deunhealth:latest
+    image: qmcgaw/deunhealth:latest@sha256:db1e4fcd3aceeb0da34a83f7a8a5432df586e6d0388ddb6ad8dd7b479e4aa25d
     container_name: deunhealth
     network_mode: "none"
     environment:
@@ -86,7 +86,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
 
   prowlarr:
-    image: lscr.io/linuxserver/prowlarr:latest
+    image: lscr.io/linuxserver/prowlarr:2.7.0.5723-ls166
     container_name: prowlarr
     environment:
       - PUID=${PUID}
@@ -103,7 +103,7 @@ services:
     network_mode: service:gluetun
 
   byparr:
-    image: ghcr.io/thephaseless/byparr:latest
+    image: ghcr.io/thephaseless/byparr:3.0.4
     container_name: byparr
     restart: unless-stopped
     shm_size: 2gb
@@ -123,7 +123,7 @@ services:
   # Internet speed tests through the VPN connection (routed via gluetun).
   # Web UI reachable on host port 8765 (mapped in gluetun's ports above).
   speedtest-tracker-vpn:
-    image: lscr.io/linuxserver/speedtest-tracker:latest
+    image: lscr.io/linuxserver/speedtest-tracker:v1.15.1-ls178
     container_name: speedtest-tracker-vpn
     restart: unless-stopped
     environment:
@@ -142,7 +142,7 @@ services:
     network_mode: service:gluetun
 
   sonarr:
-    image: lscr.io/linuxserver/sonarr:latest
+    image: lscr.io/linuxserver/sonarr:4.0.20.3014-ls2
     container_name: sonarr
     restart: unless-stopped
     environment:
@@ -160,7 +160,7 @@ services:
         ipv4_address: 172.69.0.3
 
   radarr:
-    image: lscr.io/linuxserver/radarr:latest
+    image: lscr.io/linuxserver/radarr:6.4.4.10685-ls324
     container_name: radarr
     restart: unless-stopped
     environment:
@@ -178,7 +178,7 @@ services:
         ipv4_address: 172.69.0.4
 
   bazarr:
-    image: lscr.io/linuxserver/bazarr:latest
+    image: lscr.io/linuxserver/bazarr:v1.6.2-ls370
     container_name: bazarr
     restart: unless-stopped
     environment:
@@ -196,7 +196,7 @@ services:
         ipv4_address: 172.69.0.6
 
   audiobookshelf:
-    image: ghcr.io/advplyr/audiobookshelf:latest
+    image: ghcr.io/advplyr/audiobookshelf:2.37.2
     container_name: audiobookshelf
     restart: unless-stopped
     ports:
@@ -211,7 +211,7 @@ services:
       - TZ=${TZ}
 
   lidarr:
-    image: lscr.io/linuxserver/lidarr:latest
+    image: lscr.io/linuxserver/lidarr:3.1.6.5079-ls46
     container_name: lidarr
     environment:
       - PUID=${PUID}
