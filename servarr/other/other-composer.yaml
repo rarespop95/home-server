@@ -68,7 +68,8 @@ services:
 
   immich-machine-learning:
     container_name: immich_machine_learning
-    image: ghcr.io/immich-app/immich-machine-learning:${IMMICH_VERSION:-release}-cuda
+    # Must match immich-server in cloud/immich-compose.yaml (keep -cuda).
+    image: ghcr.io/immich-app/immich-machine-learning:v3.4.2-cuda
     deploy:
       resources:
         reservations:
@@ -91,12 +92,12 @@ services:
       - /docker/immich/cache:/cache
 
   changedetection:
-    image: lscr.io/linuxserver/changedetection.io:latest
+    image: lscr.io/linuxserver/changedetection.io:0.60.10-ls322
     container_name: changedetection
     environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Bucharest
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - /docker/changedetection:/config
