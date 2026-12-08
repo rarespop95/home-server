@@ -1,2 +1,10 @@
 .env
+.env.*
+!*.example
+*.env.local
+stack.env
 .idea
+.vscode/
+
+# Output of scripts/export-portainer-stacks.sh (contains real env values)
+.portainer-export/

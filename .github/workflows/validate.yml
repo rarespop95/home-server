@@ -1,0 +1,56 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  stacks:
+    name: compose files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint compose files (secrets, relative mounts, tags)
+        run: ./scripts/check-stacks.sh
+
+      - name: docker compose config
+        run: |
+          set -euo pipefail
+          find . -path ./.git -prune -o -type f \( -name '*compose*.yaml' -o -name '*compose*.yml' \) -print | sort |
+          while read -r f; do
+            echo "::group::$f"
+            # Real values live in Portainer; give every ${VAR} a dummy value so
+            # interpolation (ports, user:, tags) produces a valid file.
+            env_args=()
+            for v in $(grep -oE '\$\{[A-Za-z_][A-Za-z0-9_]*' "$f" | cut -c3- | sort -u); do
+              env_args+=("$v=1")
+            done
+            env "${env_args[@]}" docker compose -f "$f" config --quiet
+            echo "::endgroup::"
+          done
+
+  renovate-config:
+    name: renovate config
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - run: npx --yes --package renovate -- renovate-config-validator --strict
+
+  secrets:
+    name: gitleaks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
