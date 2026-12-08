@@ -101,7 +101,7 @@
     },
     {
       "description": "Immich ships its own Postgres image; follow Immich's release notes instead",
-      "matchPackageNames": ["/immich-app/postgres/", "/tensorchord/pgvecto-rs/"],
+      "matchPackageNames": ["/immich-app/postgres/"],
       "enabled": false
     },
     {

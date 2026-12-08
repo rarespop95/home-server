@@ -1,7 +1,8 @@
 services:
   immich-server:
     container_name: immich_server
-    image: ghcr.io/immich-app/immich-server:${IMMICH_VERSION:-release}
+    # Must match immich-machine-learning in servarr/other/other-composer.yaml.
+    image: ghcr.io/immich-app/immich-server:v3.4.2
     volumes:
       - /data/immich/:/usr/src/app/upload
       - /etc/localtime:/etc/localtime:ro
@@ -14,10 +15,8 @@ services:
       - DB_PASSWORD=${IMMICH_DB_PASSWORD}
       - DB_DATABASE_NAME=${IMMICH_DB_DATABASE_NAME}
       - DB_PORT=5432 # Default PostgreSQL port
-      # ML server runs on a separate GPU machine (servarr).
-      # FIXME: copied as Portainer runs it; the `$` is missing, so the value is
-      # the literal string "http://{IMMICH_ML_IP}:3003". Should be ${IMMICH_ML_IP}.
-      - ML_ENDPOINT=http://{IMMICH_ML_IP}:3003
+      # ML server runs on a separate GPU machine (servarr). Its URL is set in
+      # the web UI (Settings > Machine Learning), see this folder's README.
     ports:
       - '2283:2283'
     depends_on:
@@ -36,23 +35,20 @@ services:
 
   database:
     container_name: immich_postgres
-    # Still on the pgvecto-rs image (deprecated by Immich in favour of
-    # ghcr.io/immich-app/postgres with VectorChord). Ignored by Renovate; follow
-    # Immich's migration notes before changing it.
-    image: docker.io/tensorchord/pgvecto-rs:pg14-v0.2.0@sha256:739cdd626151ff1f796dc95a6591b55a714f341c737e27f045019ceabf8e8c52
+    # Immich's own Postgres image with VectorChord (Immich 3.x dropped
+    # pgvecto.rs). This tag still ships pgvecto.rs too, for the migration;
+    # see "Migrating from pgvecto.rs" in this folder's README before moving to
+    # a tag without it. Tuning/preload libs are baked in: no `command:`.
+    # Ignored by Renovate; follow Immich's release notes.
+    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0
     environment:
       POSTGRES_PASSWORD: ${IMMICH_DB_PASSWORD}
       POSTGRES_USER: ${IMMICH_DB_USERNAME}
       POSTGRES_DB: ${IMMICH_DB_DATABASE_NAME}
       POSTGRES_INITDB_ARGS: '--data-checksums'
+      # Uncomment if /docker/immich/db lives on a spinning HDD rather than SSD:
+      # DB_STORAGE_TYPE: 'HDD'
     volumes:
       - /docker/immich/db:/var/lib/postgresql/data
-    healthcheck:
-      test: >-
-        pg_isready --dbname="$${POSTGRES_DB}" --username="$${POSTGRES_USER}" || exit 1; Chksum="$$(psql --dbname="$${POSTGRES_DB}" --username="$${POSTGRES_USER}" --tuples-only --no-align --command='SELECT COALESCE(SUM(checksum_failures), 0) FROM pg_stat_database')"; echo "checksum failure count is $$Chksum"; [ "$$Chksum" = '0' ] || exit 1
-      interval: 5m
-      start_interval: 30s
-      start_period: 5m
-    command: >-
-      postgres -c shared_preload_libraries=vectors.so -c 'search_path="$$user", public, vectors' -c logging_collector=on -c max_wal_size=2GB -c shared_buffers=512MB -c wal_compression=on
+    shm_size: 128mb
     restart: always
