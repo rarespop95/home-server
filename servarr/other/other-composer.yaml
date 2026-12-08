@@ -1,7 +1,7 @@
 services:
   glance:
     container_name: glance
-    image: glanceapp/glance
+    image: glanceapp/glance:latest@sha256:bc5a392672c1ec8823c50b61f3bd4b7e5acc34fcbb8477862577b3af1c633875
     restart: unless-stopped
     volumes:
       - /docker/glance:/app/config
@@ -29,7 +29,7 @@ services:
 
   # Regular internet speed tests (direct, non-VPN).
   speedtest-tracker:
-    image: lscr.io/linuxserver/speedtest-tracker:latest
+    image: lscr.io/linuxserver/speedtest-tracker:v1.15.1-ls178
     container_name: speedtest-tracker
     restart: unless-stopped
     environment:
@@ -47,7 +47,7 @@ services:
   # FileBrowser Quantum (gtstef/filebrowser fork). Config is YAML, not settings.json.
   # config.yaml + database.db live in /home/filebrowser/data (mapped to host dir below).
   filebrowser:
-    image: gtstef/filebrowser:stable
+    image: gtstef/filebrowser:stable@sha256:de2b4c4d18485ea202ab2cdada5bd25d8f0b8ed071712c8216a67194c31285ae
     container_name: filebrowser
     user: ${PUID}:${PGID}
     environment:
