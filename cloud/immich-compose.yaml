@@ -1,7 +1,8 @@
 services:
   immich-server:
     container_name: immich_server
-    image: ghcr.io/immich-app/immich-server:${IMMICH_VERSION:-release}
+    # Must match immich-machine-learning in servarr/other/other-composer.yaml.
+    image: ghcr.io/immich-app/immich-server:v3.4.2
     volumes:
       - /data/immich/:/usr/src/app/upload
       - /etc/localtime:/etc/localtime:ro
@@ -14,10 +15,8 @@ services:
       - DB_PASSWORD=${IMMICH_DB_PASSWORD}
       - DB_DATABASE_NAME=${IMMICH_DB_DATABASE_NAME}
       - DB_PORT=5432 # Default PostgreSQL port
-      # ML server runs on a separate GPU machine. Either set IMMICH_ML_IP in .env
-      # and uncomment below, or configure the endpoint in the web UI
-      # (Settings > Machine Learning) as described in this folder's README.
-      # - ML_ENDPOINT=http://${IMMICH_ML_IP}:3003
+      # ML server runs on a separate GPU machine (servarr). Its URL is set in
+      # the web UI (Settings > Machine Learning), see this folder's README.
     ports:
       - '2283:2283'
     depends_on:
@@ -36,10 +35,11 @@ services:
 
   database:
     container_name: immich_postgres
-    # Migrated off the deprecated pgvecto-rs image (EOL) to Immich's own
-    # VectorChord-based Postgres image. Tuning/preload libs are now baked into
-    # the image, so the old `command:` line is removed. Do NOT downgrade Immich
-    # below 1.133.0 after this migration.
+    # Immich's own Postgres image with VectorChord (Immich 3.x dropped
+    # pgvecto.rs). This tag still ships pgvecto.rs too, for the migration;
+    # see "Migrating from pgvecto.rs" in this folder's README before moving to
+    # a tag without it. Tuning/preload libs are baked in: no `command:`.
+    # Ignored by Renovate; follow Immich's release notes.
     image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0
     environment:
       POSTGRES_PASSWORD: ${IMMICH_DB_PASSWORD}

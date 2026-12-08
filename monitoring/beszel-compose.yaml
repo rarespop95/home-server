@@ -1,7 +1,7 @@
 services:
   # Beszel Hub - lightweight monitoring dashboard + data store
   beszel:
-    image: henrygd/beszel:latest
+    image: henrygd/beszel:0.18.7
     container_name: beszel
     restart: unless-stopped
     ports:
@@ -16,7 +16,7 @@ services:
   # Beszel Agent - collects host + container metrics, reports to the hub.
   # host network so it sees real host CPU/mem/net/disk (not the container's).
   beszel-agent:
-    image: henrygd/beszel-agent:latest
+    image: henrygd/beszel-agent:0.18.7
     container_name: beszel-agent
     restart: unless-stopped
     network_mode: host

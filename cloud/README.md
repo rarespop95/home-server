@@ -1,21 +1,66 @@
 # Cloud
 
-You need to add the following environment variables to your `.env` file:
+Set these environment variables on each Portainer stack (names only; values
+live in Portainer):
 
 ```bash
-#VM
+# Stack: nextcloud (cloud-compose.yaml)
 PUID=
 PGID=
-
-# IMMICH
-IMMICH_VERSION=
-IMMICH_DB_PASSWORD=
-IMMICH_DB_USERNAME=
-IMMICH_DB_DATABASE_NAME=
-
-# Timezone
+MYSQL_ROOT_PASSWORD=
+MYSQL_USER=
+MYSQL_PASSWORD=
+TRUSTED_DOMAINS=
+DOMAIN=
 TZ=
+
+# Stack: immich (immich-compose.yaml)
+PUID=
+PGID=
+IMMICH_VERSION=    # no longer used: the version is written in the compose file
+IMMICH_DB_DATABASE_NAME=
+IMMICH_DB_USERNAME=
+IMMICH_DB_PASSWORD=
+IMMICH_ML_IP=      # no longer used: the ML URL is set in the web UI
+TZ=
+
+# Stack: other (other-compose.yaml)
+VAULTWARDEN_DOMAIN=
+VAULTWARDEN_ADMIN_TOKEN=
+SMTP_FROM=
+SMTP_USERNAME=
+SMTP_PASSWORD=
+PUSH_INSTALLATION_ID=
+PUSH_INSTALLATION_KEY=
 ```
+
+# Immich: migrating from pgvecto.rs
+
+Immich 3.x no longer supports pgvecto.rs (the server fails with
+`No vector extension found. Available extensions: vchord, vector`). The
+database moves to Immich's own Postgres image with VectorChord:
+
+1. Back up the database while the old container still runs:
+   ```bash
+   docker exec -t immich_postgres pg_dumpall --clean --if-exists \
+     --username=<IMMICH_DB_USERNAME> | gzip > /root/backup/immich-$(date +%F).sql.gz
+   ```
+2. Switch the `database` image to the dual image
+   `ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0` (ships both
+   VectorChord and pgvecto.rs). Remove the old pgvecto-rs `command:` and
+   healthcheck; the image has its own.
+3. Deploy with immich-server (and ML) on v3. On first start the server moves
+   the vector indexes to VectorChord; wait until it is healthy and search
+   works.
+4. Later, before moving to an image **without** `pgvectors` in its tag, drop
+   the old extension:
+   ```bash
+   docker exec -it immich_postgres psql --username=<IMMICH_DB_USERNAME> \
+     --dbname=<IMMICH_DB_DATABASE_NAME> -c 'DROP EXTENSION IF EXISTS vectors;'
+   ```
+
+See Immich's release notes and its upgrade guide for the exact steps of each
+version.
 
 # Immich Machine Learning Server Setup
 

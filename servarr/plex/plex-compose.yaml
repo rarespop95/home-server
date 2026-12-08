@@ -1,6 +1,6 @@
 services:
   plex:
-    image: lscr.io/linuxserver/plex:latest
+    image: lscr.io/linuxserver/plex:latest@sha256:1e9b3d440cae2c514a0d59d75171d49596f2da40acb013a1dd364155b8060574
     container_name: plex
     network_mode: host
     environment:
@@ -24,7 +24,7 @@ services:
   # Runs as node uid 1000 (no PUID/PGID), so chown the data dir to 1000:1000
   # before first start. init: true is required by the image.
   seerr:
-    image: ghcr.io/seerr-team/seerr:latest
+    image: ghcr.io/seerr-team/seerr:v3.5.2
     container_name: seerr
     init: true
     environment:
@@ -35,16 +35,12 @@ services:
       - /docker/overseerr:/app/config
     ports:
       - 5056:5055
-    healthcheck:
-      test: wget --no-verbose --tries=1 --spider http://localhost:5055/api/v1/settings/public || exit 1
-      start_period: 20s
-      timeout: 3s
-      interval: 15s
-      retries: 3
+    depends_on:
+      - plex
     restart: unless-stopped
 
   tautulli:
-    image: lscr.io/linuxserver/tautulli:latest
+    image: lscr.io/linuxserver/tautulli:v2.19.1-ls254
     container_name: tautulli
     environment:
       - PUID=${PUID}
@@ -64,10 +60,11 @@ services:
   # deprecated (no more latest/nightly tags). Config dir kept as-is so existing
   # config carries over; rename to /docker/kometa if you prefer.
   kometa:
-    image: kometateam/kometa:latest
+    image: kometateam/kometa:v2.5.5@sha256:4e45d12ca8cb21b5a47a25917542dbb305fc0c76a366bc692ae9490da35d168d
     container_name: kometa
     environment:
       - TZ=${TZ}
+      - KOMETA_RUN=false
     volumes:
       - /docker/plex-meta-manager/config:/config
       - /docker/plex-meta-manager/logs:/logs

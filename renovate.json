@@ -1,0 +1,136 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":semanticCommits"],
+  "timezone": "Europe/Bucharest",
+  "schedule": ["* 0-6 * * 6"],
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 15,
+  "labels": ["renovate"],
+  "docker-compose": {
+    "managerFilePatterns": ["/(^|/)[^/]*compose[^/]*\\.ya?ml$/"]
+  },
+  "packageRules": [
+    {
+      "description": "Default split: one branch per folder (servarr/plex -> renovate/plex-...)",
+      "matchManagers": ["docker-compose"],
+      "additionalBranchPrefix": "{{parentDir}}-",
+      "commitMessageSuffix": "({{parentDir}})"
+    },
+    {
+      "description": "One Portainer stack per compose file: give each file its own branches",
+      "matchFileNames": ["servarr/servarr-compose.yaml"],
+      "additionalBranchPrefix": "servarr-",
+      "commitMessageSuffix": "(servarr)",
+      "addLabels": ["host:servarr"]
+    },
+    {
+      "matchFileNames": ["servarr/other/other-composer.yaml"],
+      "additionalBranchPrefix": "servarr-other-",
+      "commitMessageSuffix": "(servarr/other)",
+      "addLabels": ["host:servarr"]
+    },
+    {
+      "matchFileNames": ["servarr/plex/plex-compose.yaml"],
+      "additionalBranchPrefix": "plex-",
+      "commitMessageSuffix": "(servarr/plex)",
+      "addLabels": ["host:servarr"]
+    },
+    {
+      "matchFileNames": ["servarr/jellyfin/jellyfin-compose.yaml"],
+      "additionalBranchPrefix": "jellyfin-",
+      "commitMessageSuffix": "(servarr/jellyfin)",
+      "addLabels": ["host:servarr"]
+    },
+    {
+      "matchFileNames": ["cloud/cloud-compose.yaml"],
+      "additionalBranchPrefix": "nextcloud-",
+      "commitMessageSuffix": "(cloud/nextcloud)",
+      "addLabels": ["host:cloud"]
+    },
+    {
+      "matchFileNames": ["cloud/immich-compose.yaml"],
+      "additionalBranchPrefix": "immich-",
+      "commitMessageSuffix": "(cloud/immich)",
+      "addLabels": ["host:cloud"]
+    },
+    {
+      "matchFileNames": ["cloud/other-compose.yaml"],
+      "additionalBranchPrefix": "cloud-other-",
+      "commitMessageSuffix": "(cloud/other)",
+      "addLabels": ["host:cloud"]
+    },
+    {
+      "description": "Stack 'monitor' is stopped (replaced by Beszel) and not migrated to git: leave it alone",
+      "matchFileNames": ["monitoring/monitoring-compose.yaml"],
+      "additionalBranchPrefix": "monitoring-",
+      "commitMessageSuffix": "(monitoring)",
+      "addLabels": ["host:monitoring"],
+      "enabled": false
+    },
+    {
+      "matchFileNames": ["monitoring/beszel-compose.yaml"],
+      "additionalBranchPrefix": "beszel-",
+      "commitMessageSuffix": "(monitoring/beszel)",
+      "addLabels": ["host:monitoring"]
+    },
+    {
+      "description": "Minor, patch and digest updates: one PR per compose file",
+      "matchManagers": ["docker-compose"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "minor and patch",
+      "addLabels": ["minor-patch"]
+    },
+    {
+      "description": "Major updates: one PR per image, read the release notes",
+      "matchUpdateTypes": ["major"],
+      "addLabels": ["major"]
+    },
+    {
+      "description": "linuxserver.io tags look like 4.0.15.2941-ls299 (Plex excluded: its tags carry a build hash, pin it by digest)",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["/^(lscr\\.io/|ghcr\\.io/)?linuxserver//", "!/linuxserver/plex$/"],
+      "versioning": "regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:\\.(?<build>\\d+))?(?:-r\\d+)?-ls(?<revision>\\d+)$"
+    },
+    {
+      "description": "qBittorrent tags carry the libtorrent version: 5.3.0_v2.1.2-ls485",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["/linuxserver/qbittorrent$/"],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)_v\\d+\\.\\d+\\.\\d+-ls(?<revision>\\d+)$"
+    },
+    {
+      "description": "Jellyfin tags carry the Ubuntu base: 12.2ubu2604-ls53 (a base change is treated as incompatible)",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["/linuxserver/jellyfin$/"],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?ubu(?<compatibility>\\d+)-ls(?<revision>\\d+)$"
+    },
+    {
+      "description": "Immich server (cloud VM) and machine-learning (servarr VM) must move together: one PR across both files",
+      "matchPackageNames": ["/immich-app/immich-server/", "/immich-app/immich-machine-learning/"],
+      "groupName": "immich",
+      "additionalBranchPrefix": "",
+      "commitMessageSuffix": "",
+      "addLabels": ["read-release-notes", "host:cloud", "host:servarr"]
+    },
+    {
+      "description": "Immich ships its own Postgres image; follow Immich's release notes instead",
+      "matchPackageNames": ["/immich-app/postgres/"],
+      "enabled": false
+    },
+    {
+      "description": "Nextcloud can only be upgraded one major version at a time: approve each major in the Dependency Dashboard",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["/(^|/)nextcloud$/"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true,
+      "addLabels": ["read-release-notes"]
+    },
+    {
+      "description": "Database majors need a dump/restore: only open the PR when ticked in the Dependency Dashboard",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["/(^|/)postgres$/", "/(^|/)mariadb$/", "/(^|/)mysql$/", "/(^|/)redis$/", "/(^|/)valkey$/", "/(^|/)influxdb$/"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true,
+      "addLabels": ["database-migration"]
+    }
+  ]
+}

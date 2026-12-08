@@ -1,6 +1,6 @@
 services:
   vaultwarden:
-    image: vaultwarden/server:latest
+    image: vaultwarden/server:1.37.5
     container_name: vaultwarden
     restart: unless-stopped
     ports:
@@ -8,6 +8,7 @@ services:
     volumes:
       - /docker/vaultwarden:/data  # Adjust path as needed
     environment:
+      DOMAIN: ${VAULTWARDEN_DOMAIN}
       # WEBSOCKET_ENABLED is deprecated (ignored since v1.29, removed path in v1.31).
       # WebSockets now run on the main HTTP port by default — no setting needed.
       SIGNUPS_ALLOWED: 'false'   # Set to 'true' if you want to allow self-signup
@@ -21,3 +22,10 @@ services:
       SMTP_FROM_NAME: Vaultwarden
       SMTP_USERNAME: ${SMTP_USERNAME}
       SMTP_PASSWORD: ${SMTP_PASSWORD}
+
+      # Push config
+      PUSH_ENABLED: 'true'
+      PUSH_INSTALLATION_ID: ${PUSH_INSTALLATION_ID}
+      PUSH_INSTALLATION_KEY: ${PUSH_INSTALLATION_KEY}
+      PUSH_RELAY_URI: https://api.bitwarden.eu
+      PUSH_IDENTITY_URI: https://identity.bitwarden.eu

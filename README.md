@@ -1,3 +1,7 @@
+> **Deploying the stacks:** the compose files in `servarr/`, `cloud/` and
+> `monitoring/` are deployed as Portainer git stacks and kept up to date by
+> Renovate. See [GITOPS.md](GITOPS.md).
+
 # System Update and Maintenance Guide
 
 Follow these steps to update and maintain your system efficiently.

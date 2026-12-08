@@ -1,0 +1,3 @@
+# Files are edited on Windows but run on Linux: keep LF everywhere.
+* text=auto eol=lf
+*.sh text eol=lf
