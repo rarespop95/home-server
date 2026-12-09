@@ -62,23 +62,27 @@
           cache: 1m
           title: Services
           sites:
+            # Plex and its stats
             - title: Plex
               url: http://192.168.50.89:32400/web
               check-url: http://192.168.50.89:32400/identity
               icon: di:plex
-            - title: Jellyfin
-              url: http://192.168.50.89:8096/
-              check-url: http://192.168.50.89:8096/health
-              icon: di:jellyfin
             - title: Tautulli
               url: http://192.168.50.89:8181/
               check-url: http://192.168.50.89:8181/
               icon: di:tautulli
+
+            # Jellyfin and its stats
+            - title: Jellyfin
+              url: http://192.168.50.89:8096/
+              check-url: http://192.168.50.89:8096/health
+              icon: di:jellyfin
             - title: Jellystat
               url: http://192.168.50.89:3000/
               check-url: http://192.168.50.89:3000/
               icon: di:jellystat
 
+            # Cloud VM
             - title: Nextcloud
               url: http://192.168.50.130:8080/
               check-url: http://192.168.50.130:8080/status.php
@@ -87,19 +91,10 @@
               url: http://192.168.50.130:2283/
               check-url: http://192.168.50.130:2283/
               icon: di:immich
-            - title: AdGuard
-              url: http://192.168.50.234/
-              check-url: http://192.168.50.234/
-              icon: di:adguard-home
             - title: Vaultwarden
               url: http://192.168.50.130:8088/
               check-url: http://192.168.50.130:8088/
               icon: di:vaultwarden-light
-            - title: Proxmox
-              url: https://192.168.50.229:8006/
-              check-url: https://192.168.50.229:8006/
-              allow-insecure: true
-              icon: di:proxmox
 
         - type: monitor
           cache: 1m
