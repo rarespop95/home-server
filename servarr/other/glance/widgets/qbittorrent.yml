@@ -4,15 +4,22 @@
   options:
     view: "detailed"   # "basic" or "detailed"
     mode: "default"    # "default" or "upload"
+  # qBittorrent 5.2+ WebUI API key (Settings > WebUI), so no auth bypass is needed.
   subrequests:
     transfer:
       url: http://${QBITTORRENT_IP}/api/v2/transfer/info
+      headers:
+        Authorization: Bearer ${QBITTORRENT_API_KEY}
     seeding:
       url: http://${QBITTORRENT_IP}/api/v2/torrents/info
+      headers:
+        Authorization: Bearer ${QBITTORRENT_API_KEY}
       parameters:
         filter: seeding
     leeching:
       url: http://${QBITTORRENT_IP}/api/v2/torrents/info
+      headers:
+        Authorization: Bearer ${QBITTORRENT_API_KEY}
       parameters:
         filter: downloading
   template: |
