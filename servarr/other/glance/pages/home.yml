@@ -62,27 +62,30 @@
           cache: 1m
           title: Services
           sites:
-            # Plex and its stats
             - title: Plex
               url: http://192.168.50.89:32400/web
               check-url: http://192.168.50.89:32400/identity
               icon: di:plex
-            - title: Tautulli
-              url: http://192.168.50.89:8181/
-              check-url: http://192.168.50.89:8181/
-              icon: di:tautulli
-
-            # Jellyfin and its stats
             - title: Jellyfin
               url: http://192.168.50.89:8096/
               check-url: http://192.168.50.89:8096/health
               icon: di:jellyfin
+            - title: Seerr
+              url: http://192.168.50.89:5056/
+              check-url: http://192.168.50.89:5056/
+              icon: di:seerr
+            - title: Tautulli
+              url: http://192.168.50.89:8181/
+              check-url: http://192.168.50.89:8181/
+              icon: di:tautulli
             - title: Jellystat
               url: http://192.168.50.89:3000/
               check-url: http://192.168.50.89:3000/
               icon: di:jellystat
-
-            # Cloud VM
+            - title: Audiobookshelf
+              url: http://192.168.50.89:13378/
+              check-url: http://192.168.50.89:13378/
+              icon: di:audiobookshelf
             - title: Nextcloud
               url: http://192.168.50.130:8080/
               check-url: http://192.168.50.130:8080/status.php
@@ -95,6 +98,10 @@
               url: http://192.168.50.130:8088/
               check-url: http://192.168.50.130:8088/
               icon: di:vaultwarden-light
+            - title: Changedetection
+              url: http://192.168.50.89:5000/
+              check-url: http://192.168.50.89:5000/
+              icon: di:changedetection
 
         - type: monitor
           cache: 1m
@@ -104,10 +111,6 @@
               url: http://192.168.50.89:8080/
               check-url: http://192.168.50.89:8080/
               icon: di:qbittorrent
-            - title: Seerr
-              url: http://192.168.50.89:5056/
-              check-url: http://192.168.50.89:5056/
-              icon: di:seerr
             - title: Radarr
               url: http://192.168.50.89:7878/
               check-url: http://192.168.50.89:7878/
@@ -128,22 +131,10 @@
               url: http://192.168.50.89:9696/
               check-url: http://192.168.50.89:9696/
               icon: di:prowlarr
-            - title: Audiobookshelf
-              url: http://192.168.50.89:13378/
-              check-url: http://192.168.50.89:13378/
-              icon: di:audiobookshelf
             - title: File Browser
               url: http://192.168.50.89:8900/
               check-url: http://192.168.50.89:8900/
               icon: di:filebrowser
-            - title: Speedtest
-              url: http://192.168.50.89:8766/
-              check-url: http://192.168.50.89:8766/
-              icon: di:speedtest-tracker
-            - title: Changedetection
-              url: http://192.168.50.89:5000/
-              check-url: http://192.168.50.89:5000/
-              icon: di:changedetection
             - title: Portainer
               url: https://192.168.50.89:9443/
               check-url: https://192.168.50.89:9443/
