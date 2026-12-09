@@ -53,6 +53,8 @@
             - $include: ../widgets/speedtest.yml
             - $include: ../widgets/speedtest-vpn.yml
 
+        - $include: ../widgets/qbittorrent.yml
+
     # Middle: the original two monitors (local addresses), then the library.
     - size: full
       widgets:
@@ -153,18 +155,23 @@
               allow-insecure: true
               icon: di:portainer
 
-        - type: group
+        # Sonarr and Radarr side by side, each with Recent / Upcoming tabs.
+        - type: split-column
           widgets:
-            # sonarr-recent defines the &arr_recent template the other two reuse,
-            # so it must stay first.
-            - $include: ../widgets/sonarr-recent.yml
-            - $include: ../widgets/radarr-recent.yml
-            - $include: ../widgets/sonarr-upcoming.yml
+            - type: group
+              widgets:
+                # sonarr-recent defines the &arr_recent template the other three
+                # reuse, so it must stay first.
+                - $include: ../widgets/sonarr-recent.yml
+                - $include: ../widgets/sonarr-upcoming.yml
+            - type: group
+              widgets:
+                - $include: ../widgets/radarr-recent.yml
+                - $include: ../widgets/radarr-upcoming.yml
 
     # Right: what's happening right now.
     - size: small
       widgets:
         - $include: ../widgets/tautulli.yml
-        - $include: ../widgets/qbittorrent.yml
         - $include: ../widgets/seerr-trending.yml
         - $include: ../widgets/immich.yml
