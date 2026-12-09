@@ -142,6 +142,9 @@
     - size: small
       widgets:
         - $include: ../widgets/random-fact.yml
+        - type: clock
+          hide-header: true
+          hour-format: 24h
         - type: weather
           location: Brasov, Romania
           units: metric
