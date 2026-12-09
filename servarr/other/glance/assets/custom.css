@@ -1,7 +1,6 @@
 /* Loaded through theme.custom-css-file (served from /app/config/assets). */
 
-/* server-stats: keep CPU and RAM, hide the DISK column (third stat).
-   Pool usage lives in the Storage widget instead. */
+/* server-stats: keep CPU and RAM, hide the DISK column (third stat). */
 .widget-type-server-stats .server-stats > div:nth-child(3) {
   display: none;
 }

@@ -29,9 +29,7 @@
               url: http://192.168.50.130:27973
               token: ${GLANCE_AGENT_CLOUD_TOKEN}
               hide-swap: true
-          # The DISK column is hidden in assets/custom.css; see the Storage widget.
-
-        - $include: ../widgets/storage.yml
+          # The DISK column is hidden in assets/custom.css.
 
         - type: dns-stats
           title: AdGuard Home
