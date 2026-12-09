@@ -169,7 +169,6 @@ TZ=
 GLANCE_PASSWORD=
 GLANCE_SECRET_KEY=          # docker run --rm glanceapp/glance:v0.8.8 secret:make
 TAUTULLI_API_KEY=           # Tautulli > Settings > Web Interface > API key
-GLANCE_AGENT_CLOUD_TOKEN=   # same value as GLANCE_AGENT_TOKEN on the cloud "other" stack
 PROXMOXVE_URL=
 PROXMOXVE_KEY=
 ADGUARD_URL=

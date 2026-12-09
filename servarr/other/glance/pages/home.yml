@@ -14,23 +14,9 @@
           name: Apple
 
   columns:
-    # Left: the machines and the network.
+    # Left: network, downloads and what's playing.
     - size: small
       widgets:
-        - type: server-stats
-          title: Servers
-          servers:
-            - type: local
-              name: servarr
-              hide-swap: true
-            # Cloud VM (Nextcloud, Immich, Vaultwarden): glance-agent in cloud/other-compose.yaml.
-            - type: remote
-              name: cloud
-              url: http://192.168.50.130:27973
-              token: ${GLANCE_AGENT_CLOUD_TOKEN}
-              hide-swap: true
-          # The DISK column is hidden in assets/custom.css.
-
         - type: dns-stats
           title: AdGuard Home
           title-url: http://192.168.50.234/
@@ -49,6 +35,8 @@
             - $include: ../widgets/speedtest-vpn.yml
 
         - $include: ../widgets/qbittorrent.yml
+        - $include: ../widgets/immich.yml
+        - $include: ../widgets/tautulli.yml
 
     # Middle: the original two monitors (local addresses), then the library.
     - size: full
@@ -150,10 +138,8 @@
                 - $include: ../widgets/radarr-recent.yml
                 - $include: ../widgets/radarr-upcoming.yml
 
-    # Right: what's happening right now.
+    # Right: a random fact and what is trending on Seerr.
     - size: small
       widgets:
         - $include: ../widgets/random-fact.yml
         - $include: ../widgets/seerr-trending.yml
-        - $include: ../widgets/immich.yml
-        - $include: ../widgets/tautulli.yml

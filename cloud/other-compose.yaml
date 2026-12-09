@@ -29,18 +29,3 @@ services:
       PUSH_INSTALLATION_KEY: ${PUSH_INSTALLATION_KEY}
       PUSH_RELAY_URI: https://api.bitwarden.eu
       PUSH_IDENTITY_URI: https://identity.bitwarden.eu
-
-  # System metrics for the server-stats widget in Glance (servarr VM).
-  # Disk usage comes from the mounts below: /docker/glance-agent is an empty
-  # directory on the root disk (Docker creates it), /data is the SMB share.
-  glance-agent:
-    image: glanceapp/agent:v0.1.0
-    container_name: glance-agent
-    restart: unless-stopped
-    environment:
-      TOKEN: ${GLANCE_AGENT_TOKEN}
-    volumes:
-      - /docker/glance-agent:/mnt/root:ro
-      - /data:/mnt/data:ro
-    ports:
-      - "27973:27973"
