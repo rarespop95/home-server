@@ -1,0 +1,43 @@
+# Proxmox node and guests. The API token needs the PVEAuditor role on "/"
+# (Sys.Audit + VM.Audit); without it only the node name and status come back.
+- type: custom-api
+  title: Proxmox
+  title-url: https://${PROXMOXVE_URL}/
+  cache: 1m
+  allow-insecure: true
+  url: https://${PROXMOXVE_URL}/api2/json/cluster/resources
+  headers:
+    Authorization: PVEAPIToken=${PROXMOXVE_KEY}
+  template: |
+    {{ if ne .Response.StatusCode 200 }}
+      <p class="color-negative">Proxmox API error {{ .Response.StatusCode }}</p>
+    {{ else }}
+      {{ $res := .JSON.Array "data" }}
+      <ul class="list list-gap-10">
+      {{ range $res }}{{ if eq (.String "type") "node" }}
+        <li>
+          <div class="flex justify-between">
+            <span class="color-highlight">{{ .String "node" }}</span>
+            <span class="{{ if eq (.String "status") "online" }}color-positive{{ else }}color-negative{{ end }}">{{ .String "status" }}</span>
+          </div>
+          {{ if gt (.Float "maxmem") 0.0 }}
+          <div class="flex justify-between size-h6">
+            <span>CPU {{ mul (.Float "cpu") 100.0 | printf "%.0f" }}%</span>
+            <span>RAM {{ div (.Float "mem") 1073741824.0 | printf "%.1f" }} / {{ div (.Float "maxmem") 1073741824.0 | printf "%.0f" }} GB</span>
+            <span>up {{ div (.Float "uptime") 86400.0 | printf "%.0f" }}d</span>
+          </div>
+          {{ else }}
+          <p class="size-h6 color-subdue">Token lacks PVEAuditor: no CPU, RAM or guests.</p>
+          {{ end }}
+        </li>
+      {{ end }}{{ end }}
+      </ul>
+      <ul class="list list-gap-4 collapsible-container margin-top-10" data-collapse-after="8">
+      {{ range $res }}{{ if or (eq (.String "type") "qemu") (eq (.String "type") "lxc") }}
+        <li class="flex justify-between">
+          <span class="text-truncate">{{ .Int "vmid" }} · {{ .String "name" }} <span class="size-h6 color-subdue">{{ if eq (.String "type") "lxc" }}LXC{{ else }}VM{{ end }}</span></span>
+          <span class="{{ if eq (.String "status") "running" }}color-positive{{ else }}color-negative{{ end }}" title="{{ .String "status" }}">●</span>
+        </li>
+      {{ end }}{{ end }}
+      </ul>
+    {{ end }}

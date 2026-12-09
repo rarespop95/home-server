@@ -1,12 +1,18 @@
 services:
+  # Dashboard. Config: servarr/other/glance/ -> /docker/glance on the host.
   glance:
     container_name: glance
-    image: glanceapp/glance:latest@sha256:bc5a392672c1ec8823c50b61f3bd4b7e5acc34fcbb8477862577b3af1c633875
+    image: glanceapp/glance:v0.8.8
     restart: unless-stopped
+    depends_on:
+      - docker-socket-proxy
     volumes:
       - /docker/glance:/app/config
     environment:
       - GLANCE_PASSWORD=${GLANCE_PASSWORD}
+      - GLANCE_SECRET_KEY=${GLANCE_SECRET_KEY}
+      - TAUTULLI_API_KEY=${TAUTULLI_API_KEY}
+      - CHANGEDETECTION_API_KEY=${CHANGEDETECTION_API_KEY}
       - PROXMOXVE_URL=${PROXMOXVE_URL}
       - PROXMOXVE_KEY=${PROXMOXVE_KEY}
       - ADGUARD_URL=${ADGUARD_URL}
@@ -30,6 +36,17 @@ services:
     ports:
       - 8101:8080
 
+  # Read-only Docker API for Glance's docker-containers widget, so Glance never
+  # gets the socket itself. Only GET /containers is allowed; no published port.
+  docker-socket-proxy:
+    container_name: docker-socket-proxy
+    image: tecnativa/docker-socket-proxy:v0.5.0
+    restart: unless-stopped
+    environment:
+      - CONTAINERS=1
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
   # Regular internet speed tests (direct, non-VPN).
   speedtest-tracker:
     image: lscr.io/linuxserver/speedtest-tracker:v1.15.1-ls178
@@ -50,9 +67,10 @@ services:
       - 8766:80
 
   # FileBrowser Quantum (gtstef/filebrowser fork). Config is YAML, not settings.json.
-  # config.yaml + database.db live in /home/filebrowser/data (mapped to host dir below).
+  # config.yaml + filebrowser.sqlite live in /home/filebrowser/data (mapped to host dir below).
+  # v2 moved from BoltDB to SQLite: never go back below 2.0 on this data dir.
   filebrowser:
-    image: gtstef/filebrowser:stable@sha256:de2b4c4d18485ea202ab2cdada5bd25d8f0b8ed071712c8216a67194c31285ae
+    image: gtstef/filebrowser:2.1.0-stable
     container_name: quantum-prod
     user: ${PUID}:${PGID}
     ports:

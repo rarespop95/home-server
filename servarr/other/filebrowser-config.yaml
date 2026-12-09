@@ -1,20 +1,30 @@
-# FileBrowser Quantum (gtstef/filebrowser) config.
+# FileBrowser Quantum (gtstef/filebrowser) v2 config.
 # Deploy to host: /docker/filebrowser-quantum/data/config.yaml
 # (mapped to /home/filebrowser/data/config.yaml in other-composer.yaml).
-# database.db is created next to this file on first run.
-server:
+# v2 keeps users/shares in SQLite (server.database.path). The old BoltDB file
+# was migrated on 2026-12-09 and kept as data/database.db.old.
+http:
   port: 80
-  baseURL: "/"
+server:
+  database:
+    path: "data/filebrowser.sqlite"
+  cacheDir: "data/tmp"
+  maxArchiveSize: 50
   sources:
+    - path: "/files"
+      name: "Home"
+      config:
+        defaultUserScope: "/users/"
+        defaultEnabled: true
+        createUserDir: true
     - path: "/srv/data"
       name: "data"
     - path: "/srv/docker"
       name: "docker"
 auth:
-  # Initial admin seeded on first run. Change the password in the UI after
-  # first login, then delete these two lines.
-  adminUsername: admin
-  adminPassword: admin
+  tokenExpirationHours: 2
+  # The host copy also sets adminUsername/adminPassword, which reset the admin
+  # account on every start. Keep the real password out of git.
   methods:
     password:
       enabled: true

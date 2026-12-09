@@ -1,0 +1,31 @@
+# Containers on the servarr VM, read through docker-socket-proxy
+# (read-only, containers API only) instead of mounting docker.sock into Glance.
+- type: docker-containers
+  title: Containers
+  sock-path: tcp://docker-socket-proxy:2375
+  containers:
+    plex: {name: Plex, icon: di:plex, url: "https://tv.cwdsource.dev/"}
+    jellyfin: {name: Jellyfin, icon: di:jellyfin, url: "http://192.168.50.89:8096/"}
+    seerr: {name: Seerr, icon: di:seerr, url: "https://seerr.cwdsource.dev/"}
+    tautulli: {name: Tautulli, icon: di:tautulli, url: "http://192.168.50.89:8181/"}
+    jellystat: {name: Jellystat, icon: di:jellystat, url: "http://192.168.50.89:3000/", id: jellystat}
+    jellystat-db: {name: Jellystat DB, parent: jellystat}
+    audiobookshelf: {name: Audiobookshelf, icon: di:audiobookshelf, url: "https://bookshelf.cwdsource.dev/"}
+    kometa: {name: Kometa, icon: di:kometa}
+    sonarr: {name: Sonarr, icon: di:sonarr, url: "https://arr.cwdsource.dev/sonarr"}
+    radarr: {name: Radarr, icon: di:radarr, url: "https://arr.cwdsource.dev/radarr"}
+    lidarr: {name: Lidarr, icon: di:lidarr, url: "http://192.168.50.89:8686/"}
+    prowlarr: {name: Prowlarr, icon: di:prowlarr, url: "https://arr.cwdsource.dev/prowlarr", id: prowlarr}
+    byparr: {name: Byparr, parent: prowlarr}
+    bazarr: {name: Bazarr, icon: di:bazarr, url: "https://arr.cwdsource.dev/bazarr"}
+    gluetun: {name: Gluetun, icon: di:gluetun, id: gluetun}
+    qbittorrent: {name: qBittorrent, icon: di:qbittorrent, url: "https://torrent.hopki.net/", parent: gluetun}
+    speedtest-tracker: {name: Speedtest, icon: di:speedtest-tracker, url: "http://192.168.50.89:8766/", id: speedtest}
+    speedtest-tracker-vpn: {name: Speedtest VPN, parent: speedtest}
+    immich_machine_learning: {name: Immich ML, icon: di:immich}
+    quantum-prod: {name: File Browser, icon: di:filebrowser-quantum, url: "http://192.168.50.89:8900/"}
+    changedetection: {name: Changedetection, icon: di:changedetection, url: "http://192.168.50.89:5000/"}
+    portainer: {name: Portainer, icon: di:portainer, url: "https://192.168.50.89:9443/"}
+    glance: {name: Glance, icon: di:glance, id: glance}
+    docker-socket-proxy: {name: Socket proxy, parent: glance}
+    deunhealth: {name: deunhealth, icon: di:docker}

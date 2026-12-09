@@ -1,0 +1,13 @@
+- type: custom-api
+  title: Radarr - Recent
+  cache: 30m
+  options:
+    service: radarr
+    type: recent
+    size: small
+    collapse-after: 3
+    show-grabbed: false
+    interval: 30
+    api-base-url: ${RADARR_API_URL}
+    key: ${RADARR_KEY}
+  template: *arr_recent

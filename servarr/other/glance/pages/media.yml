@@ -1,0 +1,27 @@
+- name: Media
+  icon: di:football
+  width: default
+  center-vertically: true
+  columns:
+    - size: small
+      widgets:
+        - type: weather
+          location: Brasov, Romania
+          units: metric
+          hour-format: 24h
+        - type: calendar
+          first-day-of-week: monday
+        - $include: ../widgets/random-fact.yml
+
+    - size: full
+      widgets:
+        - $include: ../widgets/epic-games.yml
+
+    - size: small
+      widgets:
+        - $include: ../widgets/f1-next-race.yml
+        - $include: ../widgets/f1-last-race.yml
+        - type: group
+          widgets:
+            - $include: ../widgets/f1-drivers.yml
+            - $include: ../widgets/f1-constructors.yml
