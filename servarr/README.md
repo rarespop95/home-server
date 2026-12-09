@@ -167,6 +167,8 @@ PUID=
 PGID=
 TZ=
 GLANCE_PASSWORD=
+GLANCE_SECRET_KEY=          # docker run --rm glanceapp/glance:v0.8.8 secret:make
+TAUTULLI_API_KEY=           # Tautulli > Settings > Web Interface > API key
 PROXMOXVE_URL=
 PROXMOXVE_KEY=
 ADGUARD_URL=
@@ -188,4 +190,5 @@ RADARR_KEY=
 OVERSEERR_URL=
 OVERSEERR_API_KEY=
 QBITTORRENT_IP=
+QBITTORRENT_API_KEY=        # qBittorrent > Settings > WebUI > API key
 ```

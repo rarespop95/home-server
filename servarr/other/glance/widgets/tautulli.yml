@@ -1,0 +1,37 @@
+# Current Plex streams from Tautulli.
+- type: custom-api
+  title: Now playing
+  title-url: http://192.168.50.89:8181/
+  cache: 30s
+  url: http://192.168.50.89:8181/api/v2
+  parameters:
+    apikey: ${TAUTULLI_API_KEY}
+    cmd: get_activity
+  template: |
+    {{ if ne .Response.StatusCode 200 }}
+      <p class="color-negative">Tautulli error {{ .Response.StatusCode }}</p>
+    {{ else }}
+      {{ $sessions := .JSON.Array "response.data.sessions" }}
+      {{ if eq (len $sessions) 0 }}
+        <p class="color-subdue">Nothing playing on Plex.</p>
+      {{ else }}
+        <p class="size-h6 margin-bottom-10">
+          {{ .JSON.Int "response.data.stream_count" }} streams ·
+          {{ .JSON.Int "response.data.stream_count_transcode" }} transcoding ·
+          {{ div (.JSON.Float "response.data.total_bandwidth") 1000.0 | printf "%.1f" }} Mbps
+        </p>
+        <ul class="list list-gap-10">
+        {{ range $sessions }}
+          <li>
+            <p class="color-highlight text-truncate">
+              {{ if eq (.String "media_type") "episode" }}{{ .String "grandparent_title" }} · S{{ .String "parent_media_index" }}E{{ .String "media_index" }}{{ else }}{{ .String "full_title" }}{{ end }}
+            </p>
+            <div class="flex justify-between size-h6">
+              <span class="text-truncate">{{ .String "friendly_name" }} · {{ .String "player" }}</span>
+              <span class="shrink-0">{{ .String "transcode_decision" }} · {{ .String "progress_percent" }}%</span>
+            </div>
+          </li>
+        {{ end }}
+        </ul>
+      {{ end }}
+    {{ end }}

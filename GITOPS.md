@@ -63,10 +63,11 @@ with `docker compose config`, the Renovate config validator and gitleaks.
 
 ### Config files that live next to the compose files
 
-`monitoring/folder/*`, `servarr/other/glance.yml` and
-`servarr/other/filebrowser-config.yaml` are mounted from fixed host paths
-(`/opt/monitoring/...`, `/docker/...`). Portainer CE does not mount files from
-the repo, so after changing one of these, copy it to the host by hand.
+`monitoring/folder/*`, `servarr/other/glance/` (the whole folder, to
+`/docker/glance`) and `servarr/other/filebrowser-config.yaml` are mounted from
+fixed host paths (`/opt/monitoring/...`, `/docker/...`). Portainer CE does not
+mount files from the repo, so after changing one of these, copy it to the host
+by hand. Glance reloads its config by itself when the files change.
 
 ## One-time setup
 

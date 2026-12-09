@@ -1,0 +1,14 @@
+- type: custom-api
+  title: Upcoming
+  cache: 30m
+  options:
+    service: radarr
+    type: upcoming
+    size: small
+    collapse-after: 3
+    interval: 30
+    api-base-url: ${RADARR_API_URL}
+    url: http://192.168.50.89:7878/radarr
+    key: ${RADARR_KEY}
+  # Defined in sonarr-recent.yml, which is included before this file.
+  template: *arr_recent

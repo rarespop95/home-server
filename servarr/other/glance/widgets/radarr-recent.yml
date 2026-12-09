@@ -1,0 +1,14 @@
+- type: custom-api
+  title: Radarr
+  cache: 30m
+  options:
+    service: radarr
+    type: recent
+    size: small
+    collapse-after: 3
+    show-grabbed: false
+    interval: 30
+    api-base-url: ${RADARR_API_URL}
+    url: http://192.168.50.89:7878/radarr
+    key: ${RADARR_KEY}
+  template: *arr_recent

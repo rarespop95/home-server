@@ -1,0 +1,152 @@
+- name: Home
+  width: wide
+  head-widgets:
+    - type: markets
+      hide-header: true
+      markets:
+        - symbol: SPY
+          name: S&P 500
+        - symbol: BTC-USD
+          name: Bitcoin
+        - symbol: NVDA
+          name: NVIDIA
+        - symbol: AAPL
+          name: Apple
+
+  columns:
+    # Left: network, downloads and what's playing.
+    - size: small
+      widgets:
+        - type: dns-stats
+          title: AdGuard Home
+          title-url: http://192.168.50.234/
+          service: adguard
+          url: http://${ADGUARD_URL}
+          username: ${ADGUARD_USERNAME}
+          password: ${ADGUARD_PASSWORD}
+          hour-format: 24h
+          hide-top-domains: true
+
+        - $include: ../widgets/gluetun.yml
+
+        - type: group
+          widgets:
+            - $include: ../widgets/speedtest.yml
+            - $include: ../widgets/speedtest-vpn.yml
+
+        - $include: ../widgets/qbittorrent.yml
+        - $include: ../widgets/immich.yml
+        - $include: ../widgets/tautulli.yml
+
+    # Middle: the original two monitors (local addresses), then the library.
+    - size: full
+      widgets:
+        - type: monitor
+          cache: 1m
+          title: Services
+          sites:
+            - title: Plex
+              url: http://192.168.50.89:32400/web
+              check-url: http://192.168.50.89:32400/identity
+              icon: di:plex
+            - title: Jellyfin
+              url: http://192.168.50.89:8096/
+              check-url: http://192.168.50.89:8096/health
+              icon: di:jellyfin
+            - title: Seerr
+              url: http://192.168.50.89:5056/
+              check-url: http://192.168.50.89:5056/
+              icon: di:seerr
+            - title: Tautulli
+              url: http://192.168.50.89:8181/
+              check-url: http://192.168.50.89:8181/
+              icon: di:tautulli
+            - title: Jellystat
+              url: http://192.168.50.89:3000/
+              check-url: http://192.168.50.89:3000/
+              icon: di:jellystat
+            - title: Audiobookshelf
+              url: http://192.168.50.89:13378/
+              check-url: http://192.168.50.89:13378/
+              icon: di:audiobookshelf
+            - title: Nextcloud
+              url: http://192.168.50.130:8080/
+              check-url: http://192.168.50.130:8080/status.php
+              icon: di:nextcloud
+            - title: Immich
+              url: http://192.168.50.130:2283/
+              check-url: http://192.168.50.130:2283/
+              icon: di:immich
+            - title: Vaultwarden
+              url: http://192.168.50.130:8088/
+              check-url: http://192.168.50.130:8088/
+              icon: di:vaultwarden-light
+            - title: Changedetection
+              url: http://192.168.50.89:5000/
+              check-url: http://192.168.50.89:5000/
+              icon: di:changedetection
+
+        - type: monitor
+          cache: 1m
+          title: Servarr
+          sites:
+            - title: qBittorrent
+              url: http://192.168.50.89:8080/
+              check-url: http://192.168.50.89:8080/
+              icon: di:qbittorrent
+            - title: Radarr
+              url: http://192.168.50.89:7878/
+              check-url: http://192.168.50.89:7878/
+              icon: di:radarr
+            - title: Sonarr
+              url: http://192.168.50.89:8989/
+              check-url: http://192.168.50.89:8989/
+              icon: di:sonarr
+            - title: Lidarr
+              url: http://192.168.50.89:8686/
+              check-url: http://192.168.50.89:8686/
+              icon: di:lidarr
+            - title: Bazarr
+              url: http://192.168.50.89:6767/
+              check-url: http://192.168.50.89:6767/
+              icon: di:bazarr
+            - title: Prowlarr
+              url: http://192.168.50.89:9696/
+              check-url: http://192.168.50.89:9696/
+              icon: di:prowlarr
+            - title: File Browser
+              url: http://192.168.50.89:8900/
+              check-url: http://192.168.50.89:8900/
+              icon: di:filebrowser
+            - title: Portainer
+              url: https://192.168.50.89:9443/
+              check-url: https://192.168.50.89:9443/
+              allow-insecure: true
+              icon: di:portainer
+
+        # Sonarr and Radarr side by side, each with Recent / Upcoming tabs.
+        - type: split-column
+          widgets:
+            - type: group
+              widgets:
+                # sonarr-recent defines the &arr_recent template the other three
+                # reuse, so it must stay first.
+                - $include: ../widgets/sonarr-recent.yml
+                - $include: ../widgets/sonarr-upcoming.yml
+            - type: group
+              widgets:
+                - $include: ../widgets/radarr-recent.yml
+                - $include: ../widgets/radarr-upcoming.yml
+
+    # Right: a random fact and what is trending on Seerr.
+    - size: small
+      widgets:
+        - $include: ../widgets/random-fact.yml
+        - type: clock
+          hide-header: true
+          hour-format: 24h
+        - type: weather
+          location: Brasov, Romania
+          units: metric
+          hour-format: 24h
+        - $include: ../widgets/seerr-trending.yml

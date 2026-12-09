@@ -1,0 +1,14 @@
+# Defined in sonarr-recent.yml, which is included before this file.
+- type: custom-api
+  title: Upcoming
+  cache: 30m
+  options:
+    service: sonarr
+    type: upcoming
+    size: small
+    collapse-after: 3
+    interval: 7
+    api-base-url: ${SONARR_API_URL}
+    url: http://192.168.50.89:8989/sonarr
+    key: ${SONARR_KEY}
+  template: *arr_recent
