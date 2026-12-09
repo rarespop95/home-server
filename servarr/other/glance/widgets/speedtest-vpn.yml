@@ -1,6 +1,6 @@
 - type: custom-api
   cache: 1h
-  title: Internet Speed (VPN)
+  title: VPN
   title-url: ${SPEEDTEST_URL_VPN}
   url: ${SPEEDTEST_URL_VPN}/api/v1/results/latest
   headers:

@@ -1,6 +1,6 @@
 # Defined in sonarr-recent.yml, which is included before this file.
 - type: custom-api
-  title: Sonarr - Upcoming
+  title: Upcoming
   cache: 30m
   options:
     service: sonarr

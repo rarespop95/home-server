@@ -1,5 +1,5 @@
 - type: custom-api
-  title: Radarr - Recent
+  title: Radarr
   cache: 30m
   options:
     service: radarr

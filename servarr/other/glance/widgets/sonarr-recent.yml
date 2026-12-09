@@ -1,5 +1,5 @@
 - type: custom-api
-  title: Sonarr - Recent
+  title: Sonarr
   cache: 30m
   options:
     service: sonarr
