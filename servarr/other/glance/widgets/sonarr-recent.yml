@@ -9,6 +9,7 @@
     show-grabbed: false
     interval: 30
     api-base-url: ${SONARR_API_URL}
+    url: http://192.168.50.89:8989/sonarr
     key: ${SONARR_KEY}
   template: &arr_recent |
     {{ $collapseAfter := .Options.IntOr "collapse-after" 5 }}
@@ -341,6 +342,24 @@
                 {{ $popoverTitle = .String "title" }}
                 {{ $popoverSubtitle = printf "%s %s" $datetype ($date | formatTime "1/2/2006") }}
                 {{ $popoverSummary = .String "artist.overview" }}
+              {{ end }}
+            {{ end }}
+
+            {{/* Use the public poster (TheTVDB / TMDB CDN, https) instead of the
+                 Sonarr/Radarr mediacover URL, which is http, LAN-only and carries
+                 the API key in the page. Without a public poster, show none. */}}
+            {{ if or (eq $service "sonarr") (eq $service "radarr") }}
+              {{ $imagesPath := "images" }}
+              {{ if eq $service "sonarr" }}
+                {{ $imagesPath = "series.images" }}
+              {{ else if eq $type "recent" }}
+                {{ $imagesPath = "movie.images" }}
+              {{ end }}
+              {{ $coverUrl = "" }}
+              {{ range .Array $imagesPath }}
+                {{ if and (eq (.String "coverType") "poster") (ne (.String "remoteUrl") "") }}
+                  {{ $coverUrl = .String "remoteUrl" | replaceAll "/t/p/original/" "/t/p/w342/" }}
+                {{ end }}
               {{ end }}
             {{ end }}
 
