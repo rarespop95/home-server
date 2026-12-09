@@ -142,4 +142,8 @@
     - size: small
       widgets:
         - $include: ../widgets/random-fact.yml
+        - type: weather
+          location: Brasov, Romania
+          units: metric
+          hour-format: 24h
         - $include: ../widgets/seerr-trending.yml

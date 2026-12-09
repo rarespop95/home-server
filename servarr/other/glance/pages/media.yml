@@ -5,10 +5,6 @@
   columns:
     - size: small
       widgets:
-        - type: weather
-          location: Brasov, Romania
-          units: metric
-          hour-format: 24h
         - type: calendar
           first-day-of-week: monday
 
