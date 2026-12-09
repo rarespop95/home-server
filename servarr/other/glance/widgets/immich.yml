@@ -1,7 +1,7 @@
 - type: custom-api
   title: Immich stats
   cache: 1d
-  title-url: https://${IMMICH_URL}/
+  title-url: http://192.168.50.130:2283/
   url: http://192.168.50.130:2283/api/server/statistics
   headers:
     x-api-key: ${IMMICH_API_KEY}

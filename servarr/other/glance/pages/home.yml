@@ -1,27 +1,6 @@
 - name: Home
   width: wide
   head-widgets:
-    - type: search
-      search-engine: duckduckgo
-      new-tab: true
-      autofocus: false
-      bangs:
-        - title: YouTube
-          shortcut: "!yt"
-          url: https://www.youtube.com/results?search_query={QUERY}
-        - title: Seerr
-          shortcut: "!s"
-          url: https://seerr.cwdsource.dev/search?query={QUERY}
-        - title: Sonarr
-          shortcut: "!tv"
-          url: https://arr.cwdsource.dev/sonarr/add/new?term={QUERY}
-        - title: Radarr
-          shortcut: "!m"
-          url: https://arr.cwdsource.dev/radarr/add/new?term={QUERY}
-        - title: Prowlarr
-          shortcut: "!p"
-          url: https://arr.cwdsource.dev/prowlarr/search?query={QUERY}
-
     - type: markets
       hide-header: true
       markets:
@@ -55,7 +34,7 @@
 
         - type: dns-stats
           title: AdGuard Home
-          title-url: https://adguard.cwdsource.dev/
+          title-url: http://192.168.50.234/
           service: adguard
           url: http://${ADGUARD_URL}
           username: ${ADGUARD_USERNAME}
@@ -70,25 +49,21 @@
             - $include: ../widgets/speedtest.yml
             - $include: ../widgets/speedtest-vpn.yml
 
-    # Middle: every service at a glance, then what's new in the library.
+    # Middle: the original two monitors (local addresses), then the library.
     - size: full
       widgets:
         - type: monitor
-          title: Media
           cache: 1m
+          title: Services
           sites:
             - title: Plex
-              url: https://tv.cwdsource.dev/
+              url: http://192.168.50.89:32400/web
               check-url: http://192.168.50.89:32400/identity
               icon: di:plex
             - title: Jellyfin
               url: http://192.168.50.89:8096/
               check-url: http://192.168.50.89:8096/health
               icon: di:jellyfin
-            - title: Seerr
-              url: https://seerr.cwdsource.dev/
-              check-url: http://192.168.50.89:5056/
-              icon: di:seerr
             - title: Tautulli
               url: http://192.168.50.89:8181/
               check-url: http://192.168.50.89:8181/
@@ -97,78 +72,82 @@
               url: http://192.168.50.89:3000/
               check-url: http://192.168.50.89:3000/
               icon: di:jellystat
-            - title: Audiobookshelf
-              url: https://bookshelf.cwdsource.dev/
-              check-url: http://192.168.50.89:13378/
-              icon: di:audiobookshelf
 
-        - type: monitor
-          title: Downloads
-          cache: 1m
-          sites:
-            - title: Sonarr
-              url: https://arr.cwdsource.dev/sonarr
-              check-url: http://192.168.50.89:8989/
-              icon: di:sonarr
-            - title: Radarr
-              url: https://arr.cwdsource.dev/radarr
-              check-url: http://192.168.50.89:7878/
-              icon: di:radarr
-            - title: Lidarr
-              url: http://192.168.50.89:8686/
-              check-url: http://192.168.50.89:8686/
-              icon: di:lidarr
-            - title: Prowlarr
-              url: https://arr.cwdsource.dev/prowlarr
-              check-url: http://192.168.50.89:9696/
-              icon: di:prowlarr
-            - title: Bazarr
-              url: https://arr.cwdsource.dev/bazarr
-              check-url: http://192.168.50.89:6767/
-              icon: di:bazarr
-            - title: qBittorrent
-              url: https://torrent.hopki.net/
-              check-url: http://192.168.50.89:8080/
-              icon: di:qbittorrent
-
-        - type: monitor
-          title: Infrastructure & cloud
-          cache: 1m
-          sites:
+            - title: Nextcloud
+              url: http://192.168.50.130:8080/
+              check-url: http://192.168.50.130:8080/status.php
+              icon: di:nextcloud
+            - title: Immich
+              url: http://192.168.50.130:2283/
+              check-url: http://192.168.50.130:2283/
+              icon: di:immich
+            - title: AdGuard
+              url: http://192.168.50.234/
+              check-url: http://192.168.50.234/
+              icon: di:adguard-home
+            - title: Vaultwarden
+              url: http://192.168.50.130:8088/
+              check-url: http://192.168.50.130:8088/
+              icon: di:vaultwarden-light
             - title: Proxmox
               url: https://192.168.50.229:8006/
               check-url: https://192.168.50.229:8006/
               allow-insecure: true
               icon: di:proxmox
+
+        - type: monitor
+          cache: 1m
+          title: Servarr
+          sites:
+            - title: qBittorrent
+              url: http://192.168.50.89:8080/
+              check-url: http://192.168.50.89:8080/
+              icon: di:qbittorrent
+            - title: Seerr
+              url: http://192.168.50.89:5056/
+              check-url: http://192.168.50.89:5056/
+              icon: di:seerr
+            - title: Radarr
+              url: http://192.168.50.89:7878/
+              check-url: http://192.168.50.89:7878/
+              icon: di:radarr
+            - title: Sonarr
+              url: http://192.168.50.89:8989/
+              check-url: http://192.168.50.89:8989/
+              icon: di:sonarr
+            - title: Lidarr
+              url: http://192.168.50.89:8686/
+              check-url: http://192.168.50.89:8686/
+              icon: di:lidarr
+            - title: Bazarr
+              url: http://192.168.50.89:6767/
+              check-url: http://192.168.50.89:6767/
+              icon: di:bazarr
+            - title: Prowlarr
+              url: http://192.168.50.89:9696/
+              check-url: http://192.168.50.89:9696/
+              icon: di:prowlarr
+            - title: Audiobookshelf
+              url: http://192.168.50.89:13378/
+              check-url: http://192.168.50.89:13378/
+              icon: di:audiobookshelf
+            - title: File Browser
+              url: http://192.168.50.89:8900/
+              check-url: http://192.168.50.89:8900/
+              icon: di:filebrowser
+            - title: Speedtest
+              url: http://192.168.50.89:8766/
+              check-url: http://192.168.50.89:8766/
+              icon: di:speedtest-tracker
+            - title: Changedetection
+              url: http://192.168.50.89:5000/
+              check-url: http://192.168.50.89:5000/
+              icon: di:changedetection
             - title: Portainer
               url: https://192.168.50.89:9443/
               check-url: https://192.168.50.89:9443/
               allow-insecure: true
               icon: di:portainer
-            - title: AdGuard
-              url: https://adguard.cwdsource.dev/
-              check-url: http://192.168.50.234/
-              icon: di:adguard-home
-            - title: Nextcloud
-              url: https://cloud.cwdsource.dev/
-              check-url: https://cloud.cwdsource.dev/
-              icon: di:nextcloud
-            - title: Immich
-              url: https://immich.cwdsource.dev/
-              check-url: http://192.168.50.130:2283/
-              icon: di:immich
-            - title: Vaultwarden
-              url: https://vw.cwdsource.dev/
-              check-url: http://192.168.50.130:8088/
-              icon: di:vaultwarden-light
-            - title: File Browser
-              url: http://192.168.50.89:8900/
-              check-url: http://192.168.50.89:8900/
-              icon: di:filebrowser-quantum
-            - title: Changedetection
-              url: http://192.168.50.89:5000/
-              check-url: http://192.168.50.89:5000/
-              icon: di:changedetection
 
         - type: group
           widgets:
@@ -178,8 +157,6 @@
             - $include: ../widgets/radarr-recent.yml
             - $include: ../widgets/sonarr-upcoming.yml
 
-        - $include: ../widgets/docker-containers.yml
-
     # Right: what's happening right now.
     - size: small
       widgets:
@@ -187,8 +164,3 @@
         - $include: ../widgets/qbittorrent.yml
         - $include: ../widgets/seerr-trending.yml
         - $include: ../widgets/immich.yml
-        - type: change-detection
-          title: Changedetection
-          instance-url: http://192.168.50.89:5000
-          token: ${CHANGEDETECTION_API_KEY}
-          collapse-after: 4

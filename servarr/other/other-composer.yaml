@@ -4,15 +4,12 @@ services:
     container_name: glance
     image: glanceapp/glance:v0.8.8
     restart: unless-stopped
-    depends_on:
-      - docker-socket-proxy
     volumes:
       - /docker/glance:/app/config
     environment:
       - GLANCE_PASSWORD=${GLANCE_PASSWORD}
       - GLANCE_SECRET_KEY=${GLANCE_SECRET_KEY}
       - TAUTULLI_API_KEY=${TAUTULLI_API_KEY}
-      - CHANGEDETECTION_API_KEY=${CHANGEDETECTION_API_KEY}
       - PROXMOXVE_URL=${PROXMOXVE_URL}
       - PROXMOXVE_KEY=${PROXMOXVE_KEY}
       - ADGUARD_URL=${ADGUARD_URL}
@@ -36,17 +33,6 @@ services:
       - QBITTORRENT_API_KEY=${QBITTORRENT_API_KEY}
     ports:
       - 8101:8080
-
-  # Read-only Docker API for Glance's docker-containers widget, so Glance never
-  # gets the socket itself. Only GET /containers is allowed; no published port.
-  docker-socket-proxy:
-    container_name: docker-socket-proxy
-    image: tecnativa/docker-socket-proxy:v0.5.0
-    restart: unless-stopped
-    environment:
-      - CONTAINERS=1
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
 
   # Regular internet speed tests (direct, non-VPN).
   speedtest-tracker:
