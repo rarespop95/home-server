@@ -158,6 +158,7 @@
     # Right: what's happening right now.
     - size: small
       widgets:
-        - $include: ../widgets/tautulli.yml
+        - $include: ../widgets/random-fact.yml
         - $include: ../widgets/seerr-trending.yml
         - $include: ../widgets/immich.yml
+        - $include: ../widgets/tautulli.yml
