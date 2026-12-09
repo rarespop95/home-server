@@ -32,6 +32,7 @@ SMTP_USERNAME=
 SMTP_PASSWORD=
 PUSH_INSTALLATION_ID=
 PUSH_INSTALLATION_KEY=
+GLANCE_AGENT_TOKEN=          # same value as GLANCE_AGENT_CLOUD_TOKEN on the servarr "other" stack
 ```
 
 # Immich: migrating from pgvecto.rs

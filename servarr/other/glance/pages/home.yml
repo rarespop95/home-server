@@ -18,7 +18,7 @@
     - size: small
       widgets:
         - type: server-stats
-          title: Servarr VM
+          title: Servers
           servers:
             - type: local
               name: servarr
@@ -29,8 +29,12 @@
                 /app/config:
                   name: Disk
                   hide: false
-
-        - $include: ../widgets/proxmox.yml
+            # Cloud VM (Nextcloud, Immich, Vaultwarden): glance-agent in cloud/other-compose.yaml.
+            - type: remote
+              name: cloud
+              url: http://192.168.50.130:27973
+              token: ${GLANCE_AGENT_CLOUD_TOKEN}
+              hide-swap: true
 
         - type: dns-stats
           title: AdGuard Home
