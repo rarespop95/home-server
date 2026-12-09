@@ -25,4 +25,3 @@ theme:
 
 pages:
   - $include: pages/home.yml
-  - $include: pages/media.yml
